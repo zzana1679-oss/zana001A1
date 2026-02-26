@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UoD Team | Neon Architect Edition</title>
+    <style>
+        :root {
+            --glass-gold: rgba(197, 160, 89, 0.7);
+            --glass-maroon: rgba(220, 20, 60, 0.7);
+            --glass-white: rgba(255, 255, 255, 0.5);
+            --glass-yellow: rgba(255, 180, 0, 0.6);
+            --glass-green: rgba(0, 230, 118, 0.7);
+            --uod-gold: #c5a059;
+            --sky-blue: #00d4ff;
+            --pink: #ff0080;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            margin: 0; padding: 0;
+            display: flex; justify-content: center;
+            min-height: 100vh; color: white;
+            background-color: #020510; /* Dark Blue base */
+            /* تێکەڵکردنی ڕەنگی شینی تۆخ، ئاسمانی، و پەمەیی لەگەڵ هێڵکاری خانوو */
+            background-image: 
+                /* Mesh Gradients */
+                radial-gradient(at 0% 0%, rgba(0, 212, 255, 0.2) 0px, transparent 50%), 
+                radial-gradient(at 100% 0%, rgba(255, 0, 128, 0.15) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(0, 30, 100, 0.5) 0px, transparent 80%),
+                /* هێڵکاری ئەندازیاری و باڵەخانە */
+                linear-gradient(rgba(2, 5, 16, 0.8), rgba(2, 5, 16, 0.9)),
+                repeating-linear-gradient(30deg, rgba(0, 212, 255, 0.03) 0px, rgba(0, 212, 255, 0.03) 1px, transparent 1px, transparent 40px),
+                repeating-linear-gradient(150deg, rgba(255, 0, 128, 0.03) 0px, rgba(255, 0, 128, 0.03) 1px, transparent 1px, transparent 40px);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        /* دروستکردنی شێوەی خانوو و باڵەخانە لە پشتەوە بە شێوەی شەفاف */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 90 L10 40 L50 10 L90 40 L90 90 Z' fill='none' stroke='rgba(0, 212, 255, 0.05)' stroke-width='0.5'/%3E%3C/svg%3E");
+            background-size: 300px 300px;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        .container { max-width: 1250px; width: 100%; padding: 40px 20px; position: relative; }
+
+        .header-box {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 30px; margin-bottom: 60px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px); border-radius: 20px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 20px rgba(255, 0, 128, 0.1);
+        }
+
+        .header-box img { height: 125px; border: 2px solid var(--sky-blue); background: white; border-radius: 10px; padding: 5px; }
+
+        .title-box { text-align: center; }
+        .title-box h1 { 
+            font-size: 42px; margin: 0; font-weight: 900; 
+            background: linear-gradient(to right, #fff, var(--sky-blue), var(--pink));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+        .title-box p { font-size: 20px; margin-top: 8px; letter-spacing: 6px; color: var(--sky-blue); font-weight: bold; }
+
+        .board-grid {
+            display: grid; grid-template-columns: repeat(6, 1fr);
+            gap: 18px; margin-bottom: 35px;
+        }
+
+        .member-card {
+            position: relative; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .member-card:hover { transform: translateY(-15px) scale(1.03); z-index: 10; }
+
+        .image-container {
+            position: relative; width: 100%; aspect-ratio: 1/1;
+            border-radius: 20px; border: 5px solid;
+            overflow: hidden; background: #000;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+        }
+
+        .image-container img { width: 100%; height: 100%; object-fit: cover; opacity: 0.9; }
+
+        .text-overlay {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            padding: 50px 10px 15px;
+            background: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 50%, transparent 100%);
+            text-align: center;
+        }
+
+        .name { 
+            font-weight: 800; font-size: 19px; color: #fff; 
+            display: block; line-height: 1.2; text-shadow: 0 2px 5px #000;
+        }
+
+        .role { 
+            font-size: 12px; color: var(--sky-blue); font-weight: 700; 
+            text-transform: uppercase; margin-top: 5px; display: block;
+        }
+
+        /* ئیزارە شوشەییەکان بە ڕەنگی تێکەڵاو */
+        .glass-gold { border-color: var(--glass-gold); box-shadow: 0 0 15px rgba(197, 160, 89, 0.2); }
+        .glass-maroon { border-color: var(--glass-maroon); box-shadow: 0 0 15px rgba(220, 20, 60, 0.2); }
+        .glass-white { border-color: var(--glass-white); }
+        .glass-yellow { border-color: var(--glass-yellow); }
+        .glass-green { border-color: var(--glass-green); box-shadow: 0 0 15px rgba(0, 230, 118, 0.2); }
+        .glass-none { border-color: rgba(255,255,255,0.15); }
+
+        @media (max-width: 1000px) {
+            .board-grid { grid-template-columns: repeat(3, 1fr); }
+            .header-box { flex-direction: column; gap: 20px; }
+            .header-box img { height: 80px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header class="header-box">
+        <img src="uod 1.png" alt="University Logo">
+        <div class="title-box">
+            <h1>UoD Student Chapter</h1>
+            <p>TEAM 2025-2026</p>
+        </div>
+        <img src="aci.png" alt="ACI Logo">
+    </header>
+
+    <div id="grid-container"></div>
+</div>
+
+<script>
+    const members = [
+        // ڕیزی ١: سەرۆکایەتی (٦ کەس)
+        {n: "Hoshyar Khalid", r: "Vice President", c: "glass-none", img: "Hoshyar Khalid.png"},
+        {n: "Aya Jotyar", r: "Vice President", c: "glass-none", img: "Aya jotya.png"},
+        {n: "Member Name", r: "Position", c: "glass-none", img: "uod 1.png"},
+        {n: "Member Name", r: "Position", c: "glass-none", img: "uod 1.png"},
+        {n: "Radhwan Abdulhakeem", r: "President", c: "glass-none", img: "rdwan.png"},
+        {n: "Sandra Ashour", r: "Presenter", c: "glass-none", img: "Sandra ashour.png"},
+
+        // ڕیزی ٢
+        {n: "Zhehat Mahdi", r: "Researcher", c: "glass-maroon", img: "Zhehat.png"},
+        {n: "Bnyat Omar", r: "Treasurer", c: "glass-maroon", img: "Bnyat omar.jpg"},
+        {n: "Aya Baravan", r: "Treasurer", c: "glass-maroon", img: "Aya baravan.jpg"},
+        {n: "Frat Sarbast", r: "Treasurer", c: "glass-maroon", img: "Frat sarbast.jpg"},
+        {n: "Fatma Adnan", r: "Presenter", c: "glass-maroon", img: "Fatma adnan.jpg"},
+        {n: "Jamal Rasheed", r: "Presenter", c: "glass-maroon", img: "Jamal rasheed.jpg"},
+
+        // ڕیزی ٣
+        {n: "Sarwin Jamal", r: "Researcher", c: "glass-white", img: "Sarwin.jpg"},
+        {n: "Nadia Eesa", r: "Researcher", c: "glass-white", img: "Nadia.png"},
+        {n: "Dejeen Taher", r: "Researcher", c: "glass-yellow", img: "Dejeen taher.jpg"},
+        {n: "Dara Nawzad", r: "Researcher", c: "glass-yellow", img: "Dara.png"},
+        {n: "Birhat Waheed", r: "Researcher", c: "glass-white", img: "Birhat.png"},
+        {n: "Chiya Sagvan", r: "Researcher", c: "glass-white", img: "Chia.png"},
+
+        // ڕیزی ٤
+        {n: "Lurjan Abdulkareem", r: "Graphic Designer", c: "glass-white", img: "Lurjan abdulkareem.jpg"},
+        {n: "Dlxosh Chiay", r: "Organizer", c: "glass-white", img: "Dlxosh.png"},
+        {n: "Rondik Dizhwar", r: "Graphic Designer", c: "glass-yellow", img: "Rondik dizhwar.png"}, 
+        {n: "Alaa Ghanim", r: "Organizer", c: "glass-yellow", img: "Alla.png"},
+        {n: "Younis Hussein", r: "Organizer", c: "glass-white", img: "yo.png"},
+        {n: "Sterin Hussein", r: "Organizer", c: "glass-white", img: "Sterin hussein.jpg"},
+
+        // ڕیزی ٥
+        {n: "Aram Muhammed", r: "Videographer", c: "glass-green", img: "Aram muhammed.jpg"},
+        {n: "Pawan Ismail", r: "Videographer", c: "glass-green", img: "z.jpg"},
+        {n: "Dalya Odesho", r: "Photographer", c: "glass-green", img: "Dalya.png"},
+        {n: "Ali Hikmat", r: "Photographer", c: "glass-green", img: "uod 1.png"},
+        {n: "Daxaz Ibrahim", r: "Social Media", c: "glass-green", img: "daxaz.jpg"},
+        {n: "Zana Rajab", r: "Graphic Designer", c: "glass-green", img: "zana.png"}
+    ];
+
+    function createCard(m) {
+        return `
+            <div class="member-card">
+                <div class="image-container ${m.c}">
+                    <img src="${m.img}" alt="${m.n}" onerror="this.src='uod 1.png'">
+                    <div class="text-overlay">
+                        <span class="name">${m.n}</span>
+                        <span class="role">${m.r}</span>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    const container = document.getElementById('grid-container');
+    for (let i = 0; i < members.length; i += 6) {
+        const rowDiv = document.createElement('div');
+        rowDiv.className = 'board-grid';
+        members.slice(i, i + 6).forEach(m => rowDiv.innerHTML += createCard(m));
+        container.appendChild(rowDiv);
+    }
+</script>
+
+</body>
+</html>
